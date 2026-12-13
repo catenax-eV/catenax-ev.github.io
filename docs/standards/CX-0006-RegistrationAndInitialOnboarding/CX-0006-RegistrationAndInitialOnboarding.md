@@ -118,7 +118,7 @@ After successful validation, the CSP-B **MUST** ensure that a BPNL referring to 
 
 > *This section is normative*
 
-The CSP-B **MUST** verify the identity of the prospective participant through an identity proofing process as defined in CX-XXXX Identity Proofing.
+The CSP-B **MUST** verify the identity of the prospective participant through an identity proofing process as defined in CX-NFR-IdP Identity Proofing.
 
 ### 2.5 PARTICIPANT WALLET CREATION
 
