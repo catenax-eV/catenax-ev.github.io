@@ -41,9 +41,9 @@ The Digital Product Passport (DPP) is a cornerstone of the European Union’s st
 
 Designed with interoperability and scalability in mind, the DPP fosters seamless data exchange between economic actors - particularly small and medium-sized enterprises - while ensuring that regulatory measures remain proportionate and manageable. It plays a vital role in integrating circularity into product design, manufacturing, and lifecycle management. Beyond regulatory compliance, the DPP serves as a strategic tool for efficiency gains by digitizing data exchange between partners and enabling continuous improvement of sustainability standards and policy refinement.
 
-The concept of the DPP was first introduced through the EU Battery Regulation, which came into force in 2023. This regulation mandated DPPs for batteries used in electric vehicles, industrial applications, and portable electronics. This Battery Passport was formerly part of this standard as well and is with a common model of IDTA and Catena-X now addressed in CX-XXXX Battery Passport. Building on the foundational framework of the Battery Regulation, the European Union expanded the scope of DPPs through the Ecodesign for Sustainable Products Regulation (ESPR), which entered into force in July 2024 (see chapter [References](./references#normative-references) ).
+The concept of the DPP was first introduced through the EU Battery Regulation, which came into force in 2023. This regulation mandated DPPs for batteries used in electric vehicles, industrial applications, and portable electronics. This Battery Passport was formerly part of this standard as well and is with a common model of IDTA and Catena-X now addressed in CX-0160 Battery Passport. Building on the foundational framework of the Battery Regulation, the European Union expanded the scope of DPPs through the Ecodesign for Sustainable Products Regulation (ESPR), which entered into force in July 2024 (see chapter [References](./references#normative-references) ).
 
-Battery Passports are out of scope and are addressed within the Standard CX-XXXX Battery Passport.
+Battery Passports are out of scope and are addressed within the Standard CX-0160 Battery Passport.
 
 ### 1.2 CONTEXT AND ARCHITECTURE FIT
 
