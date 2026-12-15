@@ -6,6 +6,10 @@ All notable changes to CX-0002 will be documented in this file.
 
 ## [2.3.0] - CX-Saturn (25.09)
 
+### Changed (clarifications and editorial fixes)
+
+- Added notes for clarification on the handling of `href` for the Submodel API (`SUBMODEL-3.x`) and the Submodel Value API (`SUBMODEL-VALUE-3.x`), see sections 4.1.1, 4.1.2 and 5
+
 ### Added
 
 - Selected new features from Release 25-01 of the Specifications of the Asset Administration Shell

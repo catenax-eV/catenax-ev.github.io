@@ -4,6 +4,12 @@ All notable changes to **CX-0136 (Use Case PCF)** will be documented in this fil
 
 ## [2.2.1] - CX-Saturn (25.09)
 
+### Changed (clarifications and editorial fixes)
+
+- Added notes for clarification on the handling of `href` in synchronous PCF data exchange, see sections 4.2.2.1 and 4.2.2.2
+- Removed the version number from the reference to CX-0002 in section 4.2.2.1
+- Replaced the deprecated DTR call `GET /lookup/shells` by its substitute `POST /lookup/shellsByAssetLink` (SearchAllAssetAdministrationShellIdsByAssetLink) in the sequence diagram for synchronous data exchange
+
 ### Added
 
 - Chapter 6 for backward compatibility

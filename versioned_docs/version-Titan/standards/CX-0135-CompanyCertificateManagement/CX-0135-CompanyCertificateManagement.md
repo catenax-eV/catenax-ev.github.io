@@ -128,6 +128,11 @@ This section introduces the certificate management notification API which is fur
 > Instead, it references the unique ID of the EDC asset of the certificate.
 > This is different for the Push notification, where the certificate itself is in the payload and therefore the `documentID` of the certificate is referenced.
 
+> **Note (`version` in the message header):** The property `version` in the `header` of all notifications in this section refers to the version of the aspect model of the shared message header (`urn:samm:io.catenax.shared.message_header:3.0.0#MessageHeaderAspect`), as described for `version` in the [OpenAPI specification](assets/openapi-spec.yaml): "The unique identifier of the aspect model defining the structure and the semantics of the message's header".
+> It does not refer to the version of the aspect model `BusinessPartnerCertificate` (`3.1.0`).
+> The value MUST therefore be a released version of the message header aspect model, currently `3.0.0`.
+> The value `3.1.0` used for `version` in the header examples of this section and in the OpenAPI specification is to be read as `3.0.0`.
+
 ##### 2.1.1.1 Company Certificate Request
 
 The Certificate Consumer is requesting a specific certificate from the Certificate Provider.

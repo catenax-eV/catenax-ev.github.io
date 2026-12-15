@@ -4,6 +4,12 @@ All notable changes to **CX-0136 (Use Case PCF)** will be documented in this fil
 
 ## [3.0.0] CX-Neptun (26.09)
 
+### Changed (clarifications and editorial fixes)
+
+- Added notes for clarification on the handling of `href` in synchronous PCF data exchange, see sections 4.2.2.1, 4.2.2.4 and 5.1
+- Replaced the deprecated DTR call `GET /lookup/shells` by its substitute `POST /lookup/shellsByAssetLink` (SearchAllAssetAdministrationShellIdsByAssetLink) in the sequence diagrams in sections 5.1 and 5.2
+- Corrected the PCF Exchange API version of the previous standard in section 6.1 from v1.1.2 to v1.2.0
+
 ### Added
 
 - Added [CX-0152 Policy Constraints For Data Exchange](https://catenax-ev.github.io/docs/standards/overview) to the standalone standards list.

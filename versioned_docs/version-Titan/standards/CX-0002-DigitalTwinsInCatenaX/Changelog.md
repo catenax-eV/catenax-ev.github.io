@@ -6,6 +6,11 @@ All notable changes to CX-0002 will be documented in this file.
 
 ## [2.4.0] - CX-Titan (26.03)
 
+### Changed (clarifications and editorial fixes)
+
+- Added notes for clarification on the handling of `href` for the Submodel API (`SUBMODEL-3.x`) and the Submodel Value API (`SUBMODEL-VALUE-3.x`), see sections 4.1.1, 4.1.2 and 5
+- Fixed typo "SUBMODEL-3-0" to "SUBMODEL-3.0" in the note in section 4.1.2
+
 ### Changed (normative)
 
 - consideration of Release 26-01 of the Specifications of the Asset Administration Shell
