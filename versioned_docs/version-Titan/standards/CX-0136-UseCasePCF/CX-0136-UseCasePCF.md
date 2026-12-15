@@ -617,7 +617,7 @@ For **Synchronous PCF Data Exchange**, the **Data Provider MUST register an addi
     `id=AssetId_of_EDCasset;dspEndpoint=https://some.controlplane.url/api/v1/dsp`
     - `id` **SHOULD** be a **UUIDv4 or UUIDv7** (the EDC Asset ID used during DSP negotiation).
     - `dspEndpoint` **MUST** point to the **provider’s EDC Control Plane** DSP endpoint (HTTPS, no explicit port).
-- The submodel endpoint’s `href` **MUST** follow **CX-0002 Digital Twins in Catena-X v2.2.0** and contain the **exact Data Plane URL** used to **synchronously** fetch the PCF values (value-only JSON) for the material.
+- The submodel endpoint’s `href` **MUST** follow **CX-0002 Digital Twins in Catena-X** and contain the **exact Data Plane URL** used to **synchronously** fetch the PCF values (value-only JSON) for the material.
 
 **Illustrative submodel descriptor (excerpt):**
 
@@ -648,11 +648,11 @@ For **Synchronous PCF Data Exchange**, the **Data Provider MUST register an addi
 
 > **Note:** The path `"/pcf/{material-id}"` above is **illustrative only**. The Data Provider is free to use **any URL format** as long as `href` is the **complete, resolvable Data Plane URL** to fetch the PCF values synchronously.
 
-> **Note (handling of `href`):** The PCF submodel uses the Submodel API. `interface = "SUBMODEL-3.0"` is to be read as `SUBMODEL-3.x` with at least `SUBMODEL-3.0` (e.g. `SUBMODEL-3.0`, `SUBMODEL-3.1`); the minor version does not change the handling of `href`. The handling of `href` follows CX-0002 in the version that is part of this release. The reference to "CX-0002 v2.2.0" is to be read accordingly.
+> **Note (handling of `href`):** The PCF submodel uses the Submodel API. `interface = "SUBMODEL-3.0"` is to be read as `SUBMODEL-3.x` with at least `SUBMODEL-3.0` (e.g. `SUBMODEL-3.0`, `SUBMODEL-3.1`, `SUBMODEL-3.2`); the minor version does not change the handling of `href`. The handling of `href` follows CX-0002.
 >
 > - "Complete, resolvable Data Plane URL" means the URL of the PCF submodel resource **without** the path suffix `/$value`. The provider-specific part of the path is free. `href` MUST NOT contain query parameters or a trailing slash.
-> - The data consumer retrieves the value-only PCF JSON with `GET {href}/$value` through the Data Plane.
-> - The data provider MUST answer `GET {href}/$value` with the value-only PCF JSON. For interoperability with existing implementations it SHOULD also answer `GET {href}` with the same payload.
+> - The data consumer retrieves the value-only PCF JSON by appending `/$value` to the end of the path of `href` and calling this URL through the Data Plane.
+> - The data provider MUST answer `GET {href}/$value` with the value-only PCF JSON.
 > - If a PCF submodel is nevertheless registered with `SUBMODEL-VALUE-3.x`, the data consumer MUST call `href` as is, without appending `/$value` (see CX-0002, section 5).
 
 ##### 4.2.2.2 Access pattern & endpoints (EDC-mediated)
@@ -668,7 +668,7 @@ For **Synchronous PCF Data Exchange**, the **Data Provider MUST register an addi
 
 > **Selector semantics:** Material selection happens through twin lookup; the **GET to `href`** itself requires no additional selectors.
 
-> **Note:** "GETs the `href`" means the call defined in CX-0002 for the registered interface: `GET {href}/$value` for `SUBMODEL-3.x`, `GET {href}` for `SUBMODEL-VALUE-3.x`. "No additional selectors" means no query parameters for material selection. The path suffix `/$value` is not a selector.
+> **Note:** "GETs the `href`" means the call defined in CX-0002 for the registered interface: for `SUBMODEL-3.x` with `/$value` appended to the end of the path of `href`, for `SUBMODEL-VALUE-3.x` `href` as is. "No additional selectors" means no query parameters for material selection. The path suffix `/$value` is not a selector.
 
 ##### 4.2.2.3 Data types
 
@@ -717,7 +717,7 @@ autonumber
         CEDC-->>Con: dcat:Dataset for DTR
         Con->>PEDC: negotiate for DTR and retrieve token
         PEDC-->>Con: access token
-        Con->>DTR: GET {{provider-data.plane}}/lookup/shells?assetIds=xyz&assetIds=abc
+        Con->>DTR: POST {{provider-data.plane}}/lookup/shellsByAssetLink <br/> with the asset links xyz and abc in the request body
         DTR-->>Con: aas-id
         Con->>DTR: GET {{provider-data.plane}}/shell-descriptors/{{aas-id}} <br/> with aas-id encoded base64url
         DTR-->>Con: shell-descriptor including the  <br/> submodel's Dataset-ID (subprotocolBody)

@@ -518,12 +518,10 @@ Data Plane:
 >
 > | `Endpoint/interface` | `href` registered by the data provider | Call by the data consumer |
 > |---|---|---|
-> | Submodel API: `SUBMODEL-3.x` (at least `SUBMODEL-3.0`) | URL of the resource exposing `GetSubmodel`/`GetSubmodelById`, **without** the path suffix `/$value`, without query parameters and without trailing slash | `GET {href}/$value` – the consumer **MUST** append `/$value` |
+> | Submodel API: `SUBMODEL-3.x` (at least `SUBMODEL-3.0`) | URL of the resource exposing `GetSubmodel`/`GetSubmodelById`, **without** the path suffix `/$value`, without query parameters and without trailing slash | The consumer **MUST** append `/$value` to the end of the path of `href` |
 > | Submodel Value API: `SUBMODEL-VALUE-3.x` (at least `SUBMODEL-VALUE-3.0`) | Complete URL returning the value-only payload (e.g. `…/submodel/$value`) | `GET {href}` – the consumer **MUST NOT** append a path suffix |
 >
-> For `SUBMODEL-3.x` the data provider MUST ensure that `{href}/$value` returns the value-only payload. The registered `interface` MUST match the actual behaviour of the endpoint. The example above (`SUBMODEL-VALUE-3.2` with `…/submodel/$value`) is conformant. The preceding note applies to every `SUBMODEL-3.x`, not only to `SUBMODEL-3.0`.
->
-> Use-case standards MAY recommend or prescribe one of the two interface types for an aspect. They MUST NOT redefine the handling of `href` for that interface type.
+> For `SUBMODEL-3.x` the data provider MUST ensure that the endpoint `{href}/$value` returns the value-only payload. The registered `interface` MUST match the actual behaviour of the endpoint. The example above (`SUBMODEL-VALUE-3.2` with `…/submodel/$value`) is conformant. The preceding note applies to every `SUBMODEL-3.x`, not only to `SUBMODEL-3.0`.
 
 #### 4.1.3 Available Data Types
 
@@ -581,7 +579,7 @@ A logical parameter like "Level" is realized as query parameter.
 
 ---
 
-> **Note:** The interface values named above are examples. Every interface value `SUBMODEL-3.x` or `SUBMODEL-VALUE-3.x` with at least version `3.0` is covered; the minor version does not change the handling of `href`. A data consumer MUST support both interface types and MUST evaluate `Endpoint/interface` before calling `href`. For `SUBMODEL-3.x` the consumer MUST append `/$value`; for `SUBMODEL-VALUE-3.x` the consumer MUST call `href` as is.
+> **Note:** The interface values named above are examples. Every interface value `SUBMODEL-3.x` or `SUBMODEL-VALUE-3.x` with at least version `3.0` is covered; the minor version does not change the handling of `href`. A data consumer MUST support both interface types and MUST evaluate `Endpoint/interface` before calling `href`. For `SUBMODEL-3.x` the consumer MUST append `/$value` to the end of the path of `href` (before any query string); for `SUBMODEL-VALUE-3.x` the consumer MUST call `href` as is.
 
 ---
 

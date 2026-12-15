@@ -501,7 +501,7 @@ API paths SHOULD be versioned only holding the major version of the AAS specific
 
 > Note: However, the version segment of the API-endpoint will usually be hidden by a Proxy (for example an EDC Data Plane) that obfuscates the base-URL while allowing restricted client-side navigation along the path-structure defined by the AAS specification. For instance, a consumer can assume that when accessing data from a single registered Submodel, adding the path-element `$value` will reliably yield a response containing the value-only serialization of a Submodel.
 
-> **Note:** The path-element `$value` mentioned in the note above is added only for Endpoint interface `SUBMODEL-3.x` (at least `SUBMODEL-3.0`, e.g. `SUBMODEL-3.0`, `SUBMODEL-3.1`, `SUBMODEL-3.2`). It does not apply to `SUBMODEL-VALUE-3.x`, whose `href` already addresses the value-only representation.
+> **Note:** The path-element `$value` mentioned in the note above is added only for Endpoint interface `SUBMODEL-3.x` (at least `SUBMODEL-3.0`, e.g. `SUBMODEL-3.0`, `SUBMODEL-3.1`). It does not apply to `SUBMODEL-VALUE-3.x`, whose `href` already addresses the value-only representation.
 
 #### 4.1.2 API Endpoints & resources
 
@@ -596,10 +596,10 @@ The endpoint within the SubmodelDescriptor MUST not contain the path suffix for 
 >
 > | `Endpoint/interface` | `href` registered by the data provider | Call by the data consumer |
 > |---|---|---|
-> | Submodel API: `SUBMODEL-3.x` (at least `SUBMODEL-3.0`) | URL of the resource exposing `GetSubmodel`/`GetSubmodelById`, **without** the path suffix `/$value`, without query parameters and without trailing slash | `GET {href}/$value` – the consumer **MUST** append `/$value` |
+> | Submodel API: `SUBMODEL-3.x` (at least `SUBMODEL-3.0`) | URL of the resource exposing `GetSubmodel`/`GetSubmodelById`, **without** the path suffix `/$value`, without query parameters and without trailing slash | The consumer **MUST** append `/$value` to the end of the path of `href` |
 > | Submodel Value API: `SUBMODEL-VALUE-3.x` (at least `SUBMODEL-VALUE-3.0`) | Complete URL returning the value-only payload (e.g. `…/submodel/$value`) | `GET {href}` – the consumer **MUST NOT** append a path suffix |
 >
-> For `SUBMODEL-3.x` the data provider MUST ensure that `{href}/$value` returns the value-only payload. The registered `interface` MUST match the actual behaviour of the endpoint. The example above (`SUBMODEL-VALUE-3.1` with `…/submodel/$value`) is conformant. The preceding sentence applies to `SUBMODEL-3.x` only.
+> For `SUBMODEL-3.x` the data provider MUST ensure that the endpoint `{href}/$value` returns the value-only payload. The registered `interface` MUST match the actual behaviour of the endpoint. The example above (`SUBMODEL-VALUE-3.1` with `…/submodel/$value`) is conformant. The preceding sentence applies to `SUBMODEL-3.x` only.
 
 #### 4.1.3 Available Data Types
 
@@ -655,7 +655,7 @@ The logical parameter ["Content"](https://industrialdigitaltwin.io/aas-specifica
 
 ---
 
-> **Note:** The interface values named above are examples. Every interface value `SUBMODEL-3.x` or `SUBMODEL-VALUE-3.x` with at least version `3.0` is covered; the minor version does not change the handling of `href`. A data consumer MUST support both interface types and MUST evaluate `Endpoint/interface` before calling `href`. For `SUBMODEL-3.x` the consumer MUST append `/$value`; for `SUBMODEL-VALUE-3.x` the consumer MUST call `href` as is.
+> **Note:** The interface values named above are examples. Every interface value `SUBMODEL-3.x` or `SUBMODEL-VALUE-3.x` with at least version `3.0` is covered; the minor version does not change the handling of `href`. A data consumer MUST support both interface types and MUST evaluate `Endpoint/interface` before calling `href`. For `SUBMODEL-3.x` the consumer MUST append `/$value` to the end of the path of `href` (before any query string); for `SUBMODEL-VALUE-3.x` the consumer MUST call `href` as is.
 
 ---
 
