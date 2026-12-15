@@ -639,6 +639,13 @@ For **Synchronous PCF Data Exchange**, the **Data Provider MUST register an addi
 
 > **Note:** The path `"/pcf/{material-id}"` above is **illustrative only**. The Data Provider is free to use **any URL format** as long as `href` is the **complete, resolvable Data Plane URL** to fetch the PCF values synchronously.
 
+> **Note (handling of `href`):** The PCF submodel uses the Submodel API. `interface = "SUBMODEL-3.0"` is to be read as `SUBMODEL-3.x` with at least `SUBMODEL-3.0` (e.g. `SUBMODEL-3.0`, `SUBMODEL-3.1`); the minor version does not change the handling of `href`. The handling of `href` follows CX-0002 in the version that is part of this release. The reference to "CX-0002 v2.2.0" is to be read accordingly.
+>
+> - "Complete, resolvable Data Plane URL" means the URL of the PCF submodel resource **without** the path suffix `/$value`. The provider-specific part of the path is free. `href` MUST NOT contain query parameters or a trailing slash.
+> - The data consumer retrieves the value-only PCF JSON with `GET {href}/$value` through the Data Plane.
+> - The data provider MUST answer `GET {href}/$value` with the value-only PCF JSON. For interoperability with existing implementations it SHOULD also answer `GET {href}` with the same payload.
+> - If a PCF submodel is nevertheless registered with `SUBMODEL-VALUE-3.x`, the data consumer MUST call `href` as is, without appending `/$value` (see CX-0002, section 5).
+
 ##### 4.2.2.2 Access pattern & endpoints (EDC-mediated)
 
 - **No direct HTTPS:** The synchronous GET **MUST NOT** be invoked by bypassing EDC. It **MUST** be executed **via EDC (DSP negotiation + Data Plane)**, aligned with §4.1’s mediation model.
@@ -651,6 +658,8 @@ For **Synchronous PCF Data Exchange**, the **Data Provider MUST register an addi
   3. The requester negotiates access for `id` via DSP (catalog/contract), obtains a data-plane access token, and then **GETs** the **`href`** through the **EDC Data Plane**.
 
 > **Selector semantics:** Material selection happens through twin lookup; the **GET to `href`** itself requires no additional selectors.
+
+> **Note:** "GETs the `href`" means the call defined in CX-0002 for the registered interface: `GET {href}/$value` for `SUBMODEL-3.x`, `GET {href}` for `SUBMODEL-VALUE-3.x`. "No additional selectors" means no query parameters for material selection. The path suffix `/$value` is not a selector.
 
 ##### 4.2.2.3 Data types
 

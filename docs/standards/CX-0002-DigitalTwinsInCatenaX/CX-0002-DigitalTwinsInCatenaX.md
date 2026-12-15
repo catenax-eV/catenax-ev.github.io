@@ -419,6 +419,8 @@ API paths SHOULD be versioned only holding the major version of the AAS specific
 
 > Note: However, the version segment of the API-endpoint will usually be hidden by a Proxy (for example an EDC Data Plane) that obfuscates the base-URL while allowing restricted client-side navigation along the path-structure defined by the AAS specification. For instance, a data consumer can assume that when accessing data from a single registered Submodel with Endpoint interface "SUBMODEL-3.0" , adding the path-element `$value` will reliably yield a response containing the value-only serialization of a Submodel.
 
+> **Note:** The path-element `$value` mentioned in the note above is added only for Endpoint interface `SUBMODEL-3.x` (at least `SUBMODEL-3.0`, e.g. `SUBMODEL-3.0`, `SUBMODEL-3.1`, `SUBMODEL-3.2`). It does not apply to `SUBMODEL-VALUE-3.x`, whose `href` already addresses the value-only representation.
+
 #### 4.1.2 API Endpoints & resources
 
 A Submodel that provides data MUST be implemented in conformance to the API-definition of [Submodel Service Specification - Value Profile  (SSP-003)](https://app.swaggerhub.com/apis/Plattform_i40/SubmodelServiceSpecification/V3.2.0_SSP-003) of the [Submodel Service Specification](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2/http-rest-api/service-specifications-and-profiles.html#submodel-service-specification) and its bugfix releases.
@@ -510,7 +512,18 @@ Data Plane:
 
 ```
 
-> Note: For endpoint interfaces "SUBMODEL-3-0" the endpoint within the SubmodelDescriptor MUST not contain the path suffix for the logical parameter "Content" like in */submodel/$value*. The data consumer will add the needed path suffix explicitly to the endpoint before calling the value-only Submodel operation.
+> Note: For endpoint interfaces "SUBMODEL-3.0" the endpoint within the SubmodelDescriptor MUST not contain the path suffix for the logical parameter "Content" like in */submodel/$value*. The data consumer will add the needed path suffix explicitly to the endpoint before calling the value-only Submodel operation.
+
+> **Note (handling of `href`):** The value of `href` and the way it is called depend on `Endpoint/interface`. Only the major version 3 of the interface is relevant (`3.x`, at least `3.0`). The minor version does not change the handling of `href`.
+>
+> | `Endpoint/interface` | `href` registered by the data provider | Call by the data consumer |
+> |---|---|---|
+> | Submodel API: `SUBMODEL-3.x` (at least `SUBMODEL-3.0`) | URL of the resource exposing `GetSubmodel`/`GetSubmodelById`, **without** the path suffix `/$value`, without query parameters and without trailing slash | `GET {href}/$value` – the consumer **MUST** append `/$value` |
+> | Submodel Value API: `SUBMODEL-VALUE-3.x` (at least `SUBMODEL-VALUE-3.0`) | Complete URL returning the value-only payload (e.g. `…/submodel/$value`) | `GET {href}` – the consumer **MUST NOT** append a path suffix |
+>
+> For `SUBMODEL-3.x` the data provider MUST ensure that `{href}/$value` returns the value-only payload. The registered `interface` MUST match the actual behaviour of the endpoint. The example above (`SUBMODEL-VALUE-3.2` with `…/submodel/$value`) is conformant. The preceding note applies to every `SUBMODEL-3.x`, not only to `SUBMODEL-3.0`.
+>
+> Use-case standards MAY recommend or prescribe one of the two interface types for an aspect. They MUST NOT redefine the handling of `href` for that interface type.
 
 #### 4.1.3 Available Data Types
 
@@ -565,6 +578,10 @@ This is why the path suffix needs to be explicitly added to the endpoint before 
 A logical parameter like "Level" is realized as query parameter.
 
 - If [*Endpoint/interface*](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2/specification/interfaces-payload.html#_endpoint) equal to "SUBMODEL-VALUE-3.x", e.g. "SUBMODEL-VALUE-3.2",  then the endpoint in [*ProtocolInformation/href*](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2/specification/interfaces-payload.html#ProtocolInformation) can be directly called.
+
+---
+
+> **Note:** The interface values named above are examples. Every interface value `SUBMODEL-3.x` or `SUBMODEL-VALUE-3.x` with at least version `3.0` is covered; the minor version does not change the handling of `href`. A data consumer MUST support both interface types and MUST evaluate `Endpoint/interface` before calling `href`. For `SUBMODEL-3.x` the consumer MUST append `/$value`; for `SUBMODEL-VALUE-3.x` the consumer MUST call `href` as is.
 
 ---
 

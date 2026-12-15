@@ -350,6 +350,14 @@ For **Synchronous PCF Data Exchange**, the Data Provider **MUST** register a PCF
 
 > **Note:** In the path for `href`, the Data Provider is free to use **any URL format** as long as `href` is the **complete, resolvable Data Plane URL** to fetch the PCF values synchronously.
 
+> **Note (interface and handling of `href`):** The PCF submodel descriptor MUST declare `Endpoint/interface` according to [CX-0002 Digital Twins in Catena-X](#211-list-of-standalone-standards). Only the major version 3 is relevant (`3.x`, at least `3.0`).
+>
+> - The data provider SHOULD register the PCF submodel with the **Submodel API** (`SUBMODEL-3.x`). The **Submodel Value API** (`SUBMODEL-VALUE-3.x`) MAY be used.
+> - `SUBMODEL-3.x`: `href` is the URL of the PCF submodel resource **without** the path suffix `/$value`, without query parameters and without trailing slash. The data consumer calls `GET {href}/$value`.
+> - `SUBMODEL-VALUE-3.x`: `href` is the complete URL returning the value-only PCF JSON. The data consumer calls `GET {href}` as is and MUST NOT append a path suffix.
+> - The data provider is free to choose the provider-specific part of the path, within the rules above.
+> - Data consumers MUST support both interface types and every minor version 3.x.
+
 ##### 4.2.2.2 Access pattern & endpoints
 
 Data retrieval of a PCF submodel **MUST** be implemented according to [CX-0002 Digital Twins in Catena-X](#211-list-of-standalone-standards).
@@ -368,6 +376,8 @@ For the synchronous **GET** to the submodel descriptor’s `href`:
 
 - **`200 OK`** — PCF payload returned (value-only JSON).  
 - **`500 Internal Server Error`** — Generic server error.
+
+> **Note:** The request URL is resolved according to CX-0002 for the declared interface: `{href}/$value` for `SUBMODEL-3.x`, `{href}` for `SUBMODEL-VALUE-3.x`.
 
 ## 5 PROCESSES
 
@@ -418,6 +428,8 @@ sequenceDiagram
   Con->>SM: GET {{submodel-descriptor/href}}
   SM-->>Con: data
 ```
+
+> **Note:** In the step `GET {{submodel-descriptor/href}}` the request URL is resolved according to CX-0002 for the declared interface: `{href}/$value` for `SUBMODEL-3.x`, `{href}` for `SUBMODEL-VALUE-3.x`.
 
 ### 5.2 PROCESS FOR ASYNCHRONOUS PCF DATA EXCHANGE
 
