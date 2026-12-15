@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkcatenax_ev_github_io_new=globalThis.webpackChunkcatenax_ev_github_io_new||[]).push([[91968],{18929(e){e.exports=JSON.parse('{"metadata":{"permalink":"/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/blog-releasenotes","page":1,"postsPerPage":10,"totalPages":1,"totalCount":6,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
