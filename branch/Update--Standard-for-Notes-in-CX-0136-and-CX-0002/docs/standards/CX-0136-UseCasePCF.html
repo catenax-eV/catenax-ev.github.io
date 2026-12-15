@@ -5,7 +5,7 @@
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">CX-0136 Use Case PCF 3.0.0 | Catena-X - Library</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://catena-x.net/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/docs/standards/CX-0136-UseCasePCF"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="Neptune"><meta data-rh="true" name="docusaurus_tag" content="docs-default-Neptune"><meta data-rh="true" name="docsearch:version" content="Neptune"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-Neptune"><meta data-rh="true" property="og:title" content="CX-0136 Use Case PCF 3.0.0 | Catena-X - Library"><meta data-rh="true" name="description" content="ABSTRACT"><meta data-rh="true" property="og:description" content="ABSTRACT"><link data-rh="true" rel="icon" href="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://catena-x.net/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/docs/standards/CX-0136-UseCasePCF"><link data-rh="true" rel="alternate" href="https://catena-x.net/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/docs/standards/CX-0136-UseCasePCF" hreflang="en"><link data-rh="true" rel="alternate" href="https://catena-x.net/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/docs/standards/CX-0136-UseCasePCF" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CX-0136 Use Case PCF 3.0.0","item":"https://catena-x.net/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/docs/standards/CX-0136-UseCasePCF/"}]}</script><link rel="alternate" type="application/rss+xml" href="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/blog-releasenotes/rss.xml" title="Catena-X - Library RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/blog-releasenotes/atom.xml" title="Catena-X - Library Atom Feed"><link rel="stylesheet" href="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/assets/css/styles.f10e20cb.css">
-<script src="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/assets/js/runtime~main.051196d0.js" defer="defer"></script>
+<script src="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/assets/js/runtime~main.93e55890.js" defer="defer"></script>
 <script src="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/assets/js/main.6bbaf307.js" defer="defer"></script>
 </head>
 <body>
@@ -295,6 +295,16 @@ defined PCF dataset back to the requested consumer.</p>
 <blockquote>
 <p><strong>Note:</strong> In the path for <code>href</code>, the Data Provider is free to use <strong>any URL format</strong> as long as <code>href</code> is the <strong>complete, resolvable Data Plane URL</strong> to fetch the PCF values synchronously.</p>
 </blockquote>
+<blockquote>
+<p><strong>Note (interface and handling of <code>href</code>):</strong> The PCF submodel descriptor MUST declare <code>Endpoint/interface</code> according to <a href="#211-list-of-standalone-standards" class="">CX-0002 Digital Twins in Catena-X</a>. Only the major version 3 is relevant (<code>3.x</code>, at least <code>3.0</code>).</p>
+<ul>
+<li class="">The data provider SHOULD register the PCF submodel with the <strong>Submodel <span class="glossaryTermWrapper_xqTQ"><a href="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/glossary#api" class="glossaryTerm_wdF6" aria-describedby="tooltip-api">API</a><span id="tooltip-api" class="tooltip_DUhm tooltipTop_L1lz tooltipFloating_oqgg" role="tooltip"><strong>API</strong> <!-- -->An API is a way for two or more computer programs to communicate with each other.</span></span></strong> (<code>SUBMODEL-3.x</code>). The <strong>Submodel Value <span class="glossaryTermWrapper_xqTQ"><a href="/branch/Update--Standard-for-Notes-in-CX-0136-and-CX-0002/glossary#api" class="glossaryTerm_wdF6" aria-describedby="tooltip-api">API</a><span id="tooltip-api" class="tooltip_DUhm tooltipTop_L1lz tooltipFloating_oqgg" role="tooltip"><strong>API</strong> <!-- -->An API is a way for two or more computer programs to communicate with each other.</span></span></strong> (<code>SUBMODEL-VALUE-3.x</code>) MAY be used.</li>
+<li class=""><code>SUBMODEL-3.x</code>: <code>href</code> is the URL of the PCF submodel resource <strong>without</strong> the path suffix <code>/$value</code>, without query parameters and without trailing slash. The data consumer calls <code>GET {href}/$value</code>.</li>
+<li class=""><code>SUBMODEL-VALUE-3.x</code>: <code>href</code> is the complete URL returning the value-only PCF JSON. The data consumer calls <code>GET {href}</code> as is and MUST NOT append a path suffix.</li>
+<li class="">The data provider is free to choose the provider-specific part of the path, within the rules above.</li>
+<li class="">Data consumers MUST support both interface types and every minor version 3.x.</li>
+</ul>
+</blockquote>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="4222-access-pattern--endpoints">4.2.2.2 Access pattern &amp; endpoints<a href="#4222-access-pattern--endpoints" class="hash-link" aria-label="Direct link to 4.2.2.2 Access pattern &amp; endpoints" title="Direct link to 4.2.2.2 Access pattern &amp; endpoints" translate="no">​</a></h5>
 <p>Data retrieval of a PCF submodel <strong>MUST</strong> be implemented according to <a href="#211-list-of-standalone-standards" class="">CX-0002 Digital Twins in Catena-X</a>.</p>
 <blockquote>
@@ -312,12 +322,18 @@ The requester resolves the material’s Digital Twin in DTR (e.g., by <code>manu
 <li class=""><strong><code>200 OK</code></strong> — PCF payload returned (value-only JSON).</li>
 <li class=""><strong><code>500 Internal Server Error</code></strong> — Generic server error.</li>
 </ul>
+<blockquote>
+<p><strong>Note:</strong> The request URL is resolved according to CX-0002 for the declared interface: <code>{href}/$value</code> for <code>SUBMODEL-3.x</code>, <code>{href}</code> for <code>SUBMODEL-VALUE-3.x</code>.</p>
+</blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-processes">5 PROCESSES<a href="#5-processes" class="hash-link" aria-label="Direct link to 5 PROCESSES" title="Direct link to 5 PROCESSES" translate="no">​</a></h2>
 <blockquote>
 <p><em>This section is normative</em></p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="51-process-for-synchronous-pcf-data-exchange">5.1 PROCESS FOR SYNCHRONOUS PCF DATA EXCHANGE<a href="#51-process-for-synchronous-pcf-data-exchange" class="hash-link" aria-label="Direct link to 5.1 PROCESS FOR SYNCHRONOUS PCF DATA EXCHANGE" title="Direct link to 5.1 PROCESS FOR SYNCHRONOUS PCF DATA EXCHANGE" translate="no">​</a></h3>
 <!-- -->
+<blockquote>
+<p><strong>Note:</strong> In the step <code>GET {{submodel-descriptor/href}}</code> the request URL is resolved according to CX-0002 for the declared interface: <code>{href}/$value</code> for <code>SUBMODEL-3.x</code>, <code>{href}</code> for <code>SUBMODEL-VALUE-3.x</code>.</p>
+</blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="52-process-for-asynchronous-pcf-data-exchange">5.2 PROCESS FOR ASYNCHRONOUS PCF DATA EXCHANGE<a href="#52-process-for-asynchronous-pcf-data-exchange" class="hash-link" aria-label="Direct link to 5.2 PROCESS FOR ASYNCHRONOUS PCF DATA EXCHANGE" title="Direct link to 5.2 PROCESS FOR ASYNCHRONOUS PCF DATA EXCHANGE" translate="no">​</a></h3>
 <!-- -->
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="521-requesting-a-pcf-value-and-pushing-a-pcf-response">5.2.1 REQUESTING A PCF VALUE AND PUSHING A PCF RESPONSE<a href="#521-requesting-a-pcf-value-and-pushing-a-pcf-response" class="hash-link" aria-label="Direct link to 5.2.1 REQUESTING A PCF VALUE AND PUSHING A PCF RESPONSE" title="Direct link to 5.2.1 REQUESTING A PCF VALUE AND PUSHING A PCF RESPONSE" translate="no">​</a></h3>
