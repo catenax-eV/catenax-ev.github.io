@@ -6,6 +6,10 @@ All notable changes to CX-0135 will be documented in this file.
 
 ## [2.4.0] - CX-Titan (26.03)
 
+### Changed (clarifications and editorial fixes)
+
+- Added a note for clarification on the property `version` in the message header of the notifications, see section 2.1.1
+
 ### Added
 
 - Added missing openAPI example
